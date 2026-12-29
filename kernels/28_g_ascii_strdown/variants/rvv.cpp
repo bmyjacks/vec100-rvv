@@ -17,7 +17,7 @@ gchar *g_ascii_strdown_rvv(const gchar *str, gssize len) {
         auto upper = __riscv_vmsgeu_vx_u8m1_b8(v, 'A', vl);
         upper = __riscv_vmand_mm_b8(upper,
                    __riscv_vmsleu_vx_u8m1_b8(v, 'Z', vl), vl);
-        v = __riscv_vadd_vx_u8m1_m(upper, v, 32, vl);
+        v = __riscv_vadd_vx_u8m1_mu(upper, v, v, 32, vl);
         __riscv_vse8_v_u8m1((unsigned char *)result + i, v, vl);
         i += vl;
     }
